@@ -4,17 +4,137 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Feliz Natal</title>
-<link rel="stylesheet" href="../estilo.css">
+<title>Feliz Natal, Gabriel</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#a8121c;color:#fff8ec;font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.topo{width:100%;max-width:760px;display:block}
+main{width:100%;max-width:760px;padding:18px 18px 40px;text-align:center}
+h1{font-size:clamp(26px,7vw,40px);margin:10px 0 6px;letter-spacing:.3px}
+h2{font-size:clamp(24px,6.4vw,34px);margin:0 0 6px}
+p{font-size:clamp(16px,4.4vw,20px);line-height:1.5;margin:8px 0}
+.caixa{margin:18px auto 0;background:#fff8ec;border-radius:18px;padding:10px;box-shadow:0 10px 24px rgba(60,10,10,.35)}
+video{display:block;width:100%;max-height:82vh;border-radius:12px;background:#1b2238}
+#bonus{display:none;margin-top:26px}
+#bonus.aberto{display:block}
+.botao{display:inline-block;border:0;border-radius:999px;background:#226e3c;color:#fff8ec;font:700 clamp(18px,5vw,22px) Georgia,serif;padding:14px 30px;margin-top:10px;box-shadow:0 6px 0 #124225;cursor:pointer}
+.botao:active{transform:translateY(4px);box-shadow:0 2px 0 #124225}
+.botao.claro{background:#fff8ec;color:#a8121c;box-shadow:0 6px 0 #d9c9ad}
+#palco{position:relative;margin:16px auto 0;width:100%;max-width:440px;aspect-ratio:9/14;border-radius:18px;overflow:hidden;background:#1b2238 url(fundo-jogo.jpg) center/cover;box-shadow:0 10px 24px rgba(60,10,10,.35);touch-action:none;user-select:none;-webkit-user-select:none}
+#tela{position:absolute;inset:0;width:100%;height:100%;display:block}
+#placar{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(30,22,40,.86);color:#fff8ec;border-radius:999px;padding:7px 18px;font:700 18px Georgia,serif;white-space:nowrap}
+.capa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(27,34,56,.78);padding:22px;text-align:center}
+.capa img{width:42%;max-width:170px}
+.capa p{margin:6px 0 4px}
+#recado{display:none;background:rgba(168,18,28,.95);padding:16px}
+#recado h3{font-size:clamp(19px,5.4vw,24px);margin:0 0 4px;color:#fff8ec}
+#recado .sub{font-size:clamp(14px,4vw,17px);margin:0 0 12px;color:#ffe9c7}
+#vales{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px}
+.vale{border:2px dashed #a8121c;background:#fff8ec;color:#7a0e16;border-radius:14px;padding:12px 8px;font:700 clamp(14px,4vw,17px)/1.25 Georgia,serif;cursor:pointer;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.vale small{display:block;font:700 11px Arial,Helvetica,sans-serif;letter-spacing:.14em;color:#226e3c;margin-bottom:4px}
+.vale:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#cupom{display:none;position:relative;box-sizing:border-box;background:#fff8ec;color:#7a0e16;border-radius:16px;padding:20px 18px 16px;width:100%;max-width:340px;border:3px dashed #a8121c;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+#cupom:before,#cupom:after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#a8121c}
+#cupom:before{left:-16px}#cupom:after{right:-16px}
+#cupom .selo{font:700 12px Arial,Helvetica,sans-serif;letter-spacing:.2em;color:#226e3c;margin:0}
+#cupom .titulo{font-size:clamp(22px,6.4vw,28px);font-weight:700;line-height:1.2;margin:6px 0 8px}
+#cupom .miudo{font-size:clamp(14px,4vw,16px);margin:0 0 12px}
+#cupom .rodape{font-size:clamp(13px,3.6vw,15px);font-style:italic;border-top:1px dashed #c9a98a;padding-top:10px;margin:0}
+#recado.escolhido #escolha{display:none}
+#recado.escolhido #cupom{display:block}
+#denovo{display:none;font-size:16px;padding:10px 22px;margin-top:16px}
+#recado.escolhido #denovo{display:inline-block}
+footer{margin-top:auto;padding:14px;font-family:Arial,Helvetica,sans-serif;font-size:12px;opacity:.75}
+</style>
 </head>
 <body>
 <img class="topo" src="cenario.jpg" alt="Feliz Natal">
 <main>
-<h1>Tem um v&iacute;deo pra voc&ecirc;</h1>
-<p>Feito com carinho, s&oacute; pra voc&ecirc;.</p>
-<div class="caixa" id="video" data-pasta="1F-PUnZxKTRfbEHKW_sggx_7BEIEhh5i9" data-video=""></div>
+<h1>Gabriel, tem um v&iacute;deo pra voc&ecirc;</h1>
+<p>Feito com carinho, s&oacute; pra voc&ecirc;. Aumenta o som.</p>
+<div class="caixa"><video id="filme" src="video.mp4" poster="capa.jpg" controls playsinline preload="metadata"></video></div>
+
+<section id="bonus">
+  <h2>Fase b&ocirc;nus</h2>
+  <p>O Scotch ainda est&aacute; com fome. Ajuda ele a pegar <strong>14 presuntos</strong>.</p>
+  <div id="palco">
+    <canvas id="tela"></canvas>
+    <div id="placar">Presuntos: 0 de 14</div>
+    <div class="capa" id="inicio">
+      <img src="scotch-senta.png" alt="Scotch">
+      <p>Arrasta o dedo para os lados<br>para o Scotch correr.</p>
+      <button class="botao" id="jogar" type="button">Jogar</button>
+    </div>
+    <div class="capa" id="recado">
+      <div id="escolha">
+        <h3 id="vt"></h3>
+        <p class="sub" id="vs"></p>
+        <div id="vales"></div>
+      </div>
+      <div id="cupom">
+        <p class="selo">VALE DE NATAL</p>
+        <p class="titulo" id="ct"></p>
+        <p class="miudo" id="cm"></p>
+        <p class="rodape" id="cr"></p>
+      </div>
+      <button class="botao claro" id="denovo" type="button">Jogar de novo</button>
+    </div>
+  </div>
+</section>
 </main>
 <footer>Feliz Natal</footer>
-<script src="../video.js"></script>
+<script>
+(function(){
+  var META=14, filme=document.getElementById('filme'), bonus=document.getElementById('bonus');
+  function abrir(){ if(bonus.className==='aberto') return; bonus.className='aberto'; ajustar(); setTimeout(function(){bonus.scrollIntoView({behavior:'smooth',block:'start'});},250); }
+  filme.addEventListener('ended',abrir);
+  filme.addEventListener('timeupdate',function(){ if(filme.duration && filme.currentTime>filme.duration-0.4) abrir(); });
+
+  var palco=document.getElementById('palco'), tela=document.getElementById('tela'), g=tela.getContext('2d');
+  var placar=document.getElementById('placar'), inicio=document.getElementById('inicio'), recado=document.getElementById('recado');
+  var cao=new Image(), pre=new Image(); cao.src='scotch.png'; pre.src='presunto.png';
+  var L=360,A=560,dpr=1, x=180, alvo=180, lado=1, pegos=0, itens=[], brilhos=[], rodando=false, ultimo=0, prox=0, t=0;
+  function ajustar(){ var r=palco.getBoundingClientRect(); if(!r.width) return; dpr=Math.min(window.devicePixelRatio||1,2); L=r.width; A=r.height; tela.width=L*dpr; tela.height=A*dpr; g.setTransform(dpr,0,0,dpr,0,0); if(!rodando) desenhar(); }
+  window.addEventListener('resize',ajustar);
+  function mover(e){ var r=palco.getBoundingClientRect(); var p=e.touches?e.touches[0]:e; alvo=Math.max(40,Math.min(L-40,p.clientX-r.left)); if(rodando&&e.cancelable) e.preventDefault(); }
+  palco.addEventListener('touchstart',mover,{passive:false}); palco.addEventListener('touchmove',mover,{passive:false});
+  palco.addEventListener('mousemove',mover); palco.addEventListener('mousedown',mover);
+  document.addEventListener('keydown',function(e){ if(!rodando) return; if(e.key==='ArrowLeft') alvo=Math.max(40,alvo-60); if(e.key==='ArrowRight') alvo=Math.min(L-40,alvo+60); });
+  function comecar(){ pegos=0; itens=[]; brilhos=[]; x=alvo=L/2; prox=0.3; t=0; placar.textContent='Presuntos: 0 de '+META; inicio.style.display='none'; recado.style.display='none'; rodando=true; ultimo=performance.now(); requestAnimationFrame(passo); }
+  document.getElementById('jogar').addEventListener('click',comecar);
+  document.getElementById('denovo').addEventListener('click',comecar);
+  function passo(agora){
+    if(!rodando) return;
+    var dt=Math.min(0.05,(agora-ultimo)/1000); ultimo=agora; t+=dt;
+    var antes=x; x+=(alvo-x)*Math.min(1,dt*12); if(Math.abs(x-antes)>0.4) lado=x>antes?1:-1;
+    prox-=dt; if(prox<=0){ itens.push({x:40+Math.random()*(L-80),y:-40,v:A*(0.34+Math.random()*0.16+pegos*0.012),g:Math.random()*6.28,r:(Math.random()-0.5)*3}); prox=0.75+Math.random()*0.5-pegos*0.02; }
+    var chao=A-A*0.10, larg=L*0.34;
+    for(var i=itens.length-1;i>=0;i--){ var o=itens[i]; o.y+=o.v*dt; o.g+=o.r*dt;
+      if(o.y>chao-larg*0.75 && o.y<chao-larg*0.1 && Math.abs(o.x-x)<larg*0.48){ itens.splice(i,1); pegos++; placar.textContent='Presuntos: '+pegos+' de '+META; brilhos.push({x:x,y:chao-larg*0.8,t:0}); if(navigator.vibrate) navigator.vibrate(25); if(pegos>=META){ fim(); return; } }
+      else if(o.y>A+60) itens.splice(i,1);
+    }
+    for(var j=brilhos.length-1;j>=0;j--){ brilhos[j].t+=dt; if(brilhos[j].t>0.7) brilhos.splice(j,1); }
+    desenhar(); requestAnimationFrame(passo);
+  }
+  function desenhar(){
+    g.clearRect(0,0,L,A); var chao=A-A*0.10, larg=L*0.34;
+    var ts=L*0.2;
+    for(var i=0;i<itens.length;i++){ var o=itens[i]; if(!pre.complete) continue; g.save(); g.translate(o.x,o.y); g.rotate(Math.sin(o.g)*0.35); g.drawImage(pre,-ts/2,-ts*pre.height/pre.width/2,ts,ts*pre.height/pre.width); g.restore(); }
+    if(cao.complete&&cao.width){ var h=larg*cao.height/cao.width, pulo=rodando?Math.abs(Math.sin(t*9))*8:0; g.save(); g.translate(x,chao-pulo); g.scale(lado,1); g.drawImage(cao,-larg/2,-h,larg,h); g.restore(); }
+    g.textAlign='center'; g.font='700 '+Math.round(L*0.07)+'px Georgia,serif';
+    for(var j=0;j<brilhos.length;j++){ var b=brilhos[j]; g.globalAlpha=1-b.t/0.7; g.fillStyle='#fff8ec'; g.strokeStyle='#7a0e16'; g.lineWidth=4; g.strokeText('Au!',b.x,b.y-b.t*70); g.fillText('Au!',b.x,b.y-b.t*70); g.globalAlpha=1; }
+  }
+  /*VALES*/
+  var TXT={"topo": "Voc\u00ea ganhou um vale!", "sub": "Escolhe um que eu capricho.", "rodape": "Me mostra o vale e a gente combina o dia."};
+  var VALES=[["Vale um jantar em casa", "Eu cozinho. Pega sua Heineken e j\u00e1 traz meu vinho branco?"], ["Vale escolher o filme", "Se eu dormir no meio, voc\u00ea me conta o final amanh\u00e3."], ["Vale uma noite de videogame", "Jogo de dupla com voc\u00ea. Qual bot\u00e3o que pula mesmo?"], ["Vale um fim de semana fora", "Sexta voc\u00ea passa pra me buscar. Cabe minha mala a\u00ed?"]];
+  /*/VALES*/
+  var caixaVales=document.getElementById('vales');
+  document.getElementById('vt').textContent=TXT.topo; document.getElementById('vs').textContent=TXT.sub;
+  VALES.forEach(function(v){ var b=document.createElement('button'); b.type='button'; b.className='vale'; b.innerHTML='<small>VALE</small>'; b.appendChild(document.createTextNode(v[0].replace(/^Vale\s+/,''))); b.addEventListener('click',function(){ document.getElementById('ct').textContent=v[0]; document.getElementById('cm').textContent=v[1]; document.getElementById('cr').textContent=TXT.rodape; recado.classList.add('escolhido'); }); caixaVales.appendChild(b); });
+  function fim(){ rodando=false; desenhar(); recado.classList.remove('escolhido'); recado.style.display='flex'; }
+  cao.onload=pre.onload=function(){ if(!rodando) desenhar(); };
+  if(location.hash==='#jogo') abrir();
+})();
+</script>
 </body>
 </html>
