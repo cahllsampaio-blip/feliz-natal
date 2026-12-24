@@ -1,0 +1,5 @@
+Paginas dos videos do cartao de Natal 2026.
+/1/ = cartao do irmao (pasta Video 1 do Drive)
+/2/ = cartao do namorado (pasta Video 2 do Drive)
+Para por o video direto na pagina: colocar o codigo do arquivo do Drive em data-video no index.html da pagina.
+NAO mudar o nome do repositorio nem das pastas 1 e 2: os QR Codes impressos apontam para eles.
